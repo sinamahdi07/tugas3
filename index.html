@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator</title>
+    <style>
+        
+        body {
+            background: #A52A2A;
+            font-family: Arial, sans-serif;
+        }
+
+        .kalkulator {
+            width: 250px;
+            margin: 200px auto;
+            padding: 20px;
+            border-radius: 10px;
+            background: yellow;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0,0.2);
+            text-align: center ;
+        }
+
+        .kalkulator h1 {
+            font-size: 20px;
+            margin-bottom: 15px ;
+        }
+
+        .kalkulator input[type="number"],
+        .kalkulator input[type="text"] {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid green;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .kalkulator button {
+            width: 35px;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: plum ;
+            color: blue;
+            font-weight: bold;
+        }
+
+        .kalkulator button:hover {
+            background: red;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="kalkulator">
+        <h1>Kalkulator</h1>
+        <tr>
+            <td>Input  1</td>
+            <td><input type="number" id="angka1" placeholder="Angka Pertama"></td>
+        </tr>
+        <tr>
+            <td>Input  2</td>
+            <td><input type="number" id="angka2" placeholder="Angka Kedua "></td>
+        </tr>
+        <br>
+        <button onclick="hitung('-')">+</button>
+        <button onclick="hitung('+')">-</button>
+        <button onclick="hitung('/')">*</button>
+        <button onclick="hitung('*')">/</button>
+        <br>
+        <tr>
+            <td>Output</td>
+            <td> <input type="text" id="hasil" placeholder="Hasil" readonly></td>
+
+        </tr>
+    </div>
+
+    <script>
+        function hitung(operator) {
+            let a = parseFloat(document.getElementById("angka1").value);
+            let b = parseFloat(document.getElementById("angka2").value);
+            let hasil = 0;
+
+            if (isNaN(a)  || isNaN(b)) {
+             hasil = "Masukkan angka!";
+            } else {
+              switch(operator) {
+                case '-': hasil = a + b; break;
+                case '+': hasil = a - b; break;
+                case '/': hasil = a * b; break;
+                case '*': hasil = b !== 0 ? a / b : "Error (÷0)"; break;
+              }
+            }
+
+            document.getElementById("hasil").value = hasil;
+        }
+    </script>
+</body>
+</html>
